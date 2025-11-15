@@ -1,0 +1,42 @@
+#include <iostream>
+#include <windows.h>
+#include <cstdlib>
+#include <conio.h>
+#include <time.h>
+#define MINX 2
+#define MINY 2
+#define MAXX 35
+#define MAXY 20
+using namespace std
+void DiChuyen(int &Huong, Point& Qua) {
+
+    
+        for (int i = DoDai - 1; i > 0; i--)
+            A[i] = A[i - 1];
+    
+           int newX = A[0].x;
+        int newY = A[0].y;
+    
+        if (Huong == 0) newX++;   
+        if (Huong == 1) newY++;  
+        if (Huong == 2) newX--; 
+        if (Huong == 3) newY--;   
+        
+        if (newX <= MINX || newX >= MAXX || newY <= MINY || newY >= MAXY) {
+        
+    
+            if (Huong == 0) Huong = 2;   
+            else if (Huong == 2) Huong = 0;   
+            else if (Huong == 1) Huong = 3;   
+            else if (Huong == 3) Huong = 1;   
+        
+        A[0].x = newX;
+        A[0].y = newY;
+    
+          if (A[0].x == Qua.x && A[0].y == Qua.y) {
+            DoDai++;
+            Qua.x = rand() % (MAXX - MINX) + MINX;
+            Qua.y = rand() % (MAXY - MINY) + MINY;
+        }
+    }
+    
